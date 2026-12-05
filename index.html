@@ -9,6 +9,7 @@
   <style>
     :root {
       --theme-color: #0ea5e9;
+      --sidebar-width: 360px;
     }
 
     body {
@@ -17,9 +18,36 @@
       overflow-x: hidden;
     }
 
+    /* 加宽左侧边栏，让较长的接口名称完整展示 */
     .sidebar {
+      width: var(--sidebar-width);
       background-color: #ffffff;
       border-right: 1px solid #e2e8f0;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .sidebar-toggle {
+      width: var(--sidebar-width);
+    }
+
+    /* 桌面端同步右移正文区域，避免被加宽的侧边栏遮挡 */
+    @media screen and (min-width: 769px) {
+      .content {
+        left: var(--sidebar-width);
+      }
+
+      body.close .sidebar {
+        transform: translateX(calc(-1 * var(--sidebar-width)));
+      }
+
+      body.close .sidebar-toggle {
+        width: auto;
+      }
+
+      body.close .content {
+        left: 0;
+      }
     }
 
     .content {
