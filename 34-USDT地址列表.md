@@ -1,56 +1,11 @@
-# 接口文档附录
+# USDT地址列表
 
-## 接口文档附录
+请求地址：/polyConfig/polyUserAddress/findList
 
-***
+**请求报文(业务参数定义)**
 
-### 1. 字段类型说明
+<table data-header-hidden><thead><tr><th width="102.0703125"></th><th width="113.27734375"></th><th width="74.51953125"></th><th width="68.5078125"></th><th></th></tr></thead><tbody><tr><td>节点名</td><td>字段名称</td><td>可空</td><td>类型</td><td>备注</td></tr><tr><td>userUid</td><td>用户UID</td><td>必填</td><td>N</td><td>54234355用户唯一的uid</td></tr></tbody></table>
 
-* **`C`**：字符串类型（Character）
-* **`N`**：数字类型（Numeric）
+**响应报文(业务参数定义)**
 
-***
-
-### 2. 反馈代码表
-
-#### 接口请求应答码（retCode）
-
-| 应答码 (`retCode`) | 含义           | 状态 | 备注        |
-| --------------- | ------------ | -- | --------- |
-| `000000`        | 处理成功         | 成功 | 仅表示接口请求成功 |
-| `000010`        | 未查询到订单信息     | -  | -         |
-| `000020`        | 单号已存在,请勿重复下单 | -  | -         |
-| `000013`        | 余额不足         | -  | -         |
-| `000014`        | 账号锁定请联系客服    | -  | -         |
-| `900001`        | 业务处理失败       | -  | -         |
-| `900002`        | 参数检验不通过      | -  | -         |
-| `900003`        | 业务校验不通过      | -  | -         |
-| `900004`        | 触发刷单风控       | -  | -         |
-| `900005`        | 触发用户黑名单      | -  | -         |
-| `900006`        | 触发账户风控       | -  | -         |
-| `900007`        | 路由失败         | -  | 路由不到渠道    |
-| `900008`        | 用户已关闭        | -  | -         |
-| `900009`        | 用户实名异常       | -  | -         |
-| `999999`        | 未知错误         | -  | -         |
-
-***
-
-### 3. 基础数据
-
-#### 交易编码信息 (`transCode`)
-
-| 交易编码                     | 含义       |
-| ------------------------ | -------- |
-| `acct.query`             | 商户账户查询   |
-| `wap.balance`            | 钱包余额查询   |
-| `wap.login`              | 获取进入钱包链接 |
-| `withdraw.request`       | 商户提币下单   |
-| `withdraw.query`         | 商户提币查询   |
-| `withdraw.notify`        | 商户提币结果通知 |
-| `wap.sell.confirmNotify` | 商户站内信通知  |
-| `deposits.request`       | 商户充币下单   |
-| `deposits.query`         | 商户充币查询   |
-| `deposits.notify`        | 商户充币结果通知 |
-| `airdrop.request`        | 商户代币空投下单 |
-| `airdrop.query`          | 商户代币空投查询 |
-| `airdrop.notify`         | 代币空投结果通知 |
+<table data-header-hidden data-search="false"><thead><tr><th width="135.76953125"></th><th width="107.05078125"></th><th width="69.875"></th><th width="101.9609375"></th><th></th></tr></thead><tbody><tr><td>节点名</td><td>字段名称</td><td>可空</td><td>类型</td><td>备注</td></tr><tr><td>workId</td><td>唯一id</td><td>必填</td><td>C (32)</td><td></td></tr><tr><td>userUid</td><td>用户uid</td><td>必填</td><td>N</td><td>6522354</td></tr><tr><td>userName</td><td>用户名</td><td>必填</td><td>C(2,32)</td><td>我是用户</td></tr><tr><td>userNo</td><td>用户编号</td><td>必填</td><td>C(2,32)</td><td>A89948NG</td></tr><tr><td>currency</td><td>币种</td><td>必填</td><td>C(2,16)</td><td>USDT</td></tr><tr><td>publicProtocol</td><td>公链协议</td><td>必填</td><td>C(2,16)</td><td>TRC20</td></tr><tr><td>address</td><td>地址信息</td><td>必填</td><td>C(10,200)</td><td>加密密文625C2DD88023DA65AC9991E0594ABE31AA1528A288A205A28DD303D7128EE5B80498945965A2C8725A7FD6BA33041347</td></tr><tr><td>addressLast</td><td>地址后四位</td><td>必填</td><td>C(4)</td><td>ewgf</td></tr><tr><td>drawNum</td><td>提币次数</td><td>可空</td><td>N</td><td>3</td></tr><tr><td>totalAmt</td><td>累计提币量</td><td>可空</td><td>N</td><td>11.666661</td></tr><tr><td>status</td><td>状态</td><td>必填</td><td>N</td><td>100启用、-100停用</td></tr><tr><td>reviewStatus</td><td>审核状态</td><td>必填</td><td>N</td><td>10待审 100通过 -100驳回</td></tr></tbody></table>
