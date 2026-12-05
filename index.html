@@ -14,22 +14,25 @@
     body {
       background-color: #f4f6f9;
       color: #1e293b;
+      overflow-x: hidden;
     }
 
-    /* 左侧边栏微调 */
     .sidebar {
       background-color: #ffffff;
       border-right: 1px solid #e2e8f0;
     }
 
-    /* 右侧主区域与卡片化正文 */
     .content {
       padding-top: 24px;
       padding-bottom: 48px;
+      min-width: 0;
     }
 
     .markdown-section {
       max-width: 960px;
+      width: 100%;
+      box-sizing: border-box;
+      overflow-x: hidden;
       background: #ffffff;
       border-radius: 12px;
       padding: 32px 40px;
@@ -37,11 +40,28 @@
       border: 1px solid #eef2f6;
     }
 
-    /* 代码块自动换行与样式 */
-    pre, code {
+    /* 强制超长字符串、JSON、签名串在卡片内换行，不超出右侧 */
+    .markdown-section pre,
+    .markdown-section pre code,
+    .markdown-section code,
+    .markdown-section p {
       white-space: pre-wrap !important;
-      word-break: break-word !important;
+      word-break: break-all !important;
+      overflow-wrap: anywhere !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .markdown-section pre {
       border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    /* 表格过宽时在表格内部横向滚动，不撑破整张卡片 */
+    .markdown-section table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
     }
   </style>
 </head>
@@ -51,7 +71,7 @@
     window.$docsify = {
       name: '多态机构接口文档',
       homepage: '01-多态机构接口接入说明.md',
-      loadSidebar: true,
+      loadSidebar: 'SUMMARY.md',
       subMaxLevel: 2,
       auto2top: true,
       search: {
