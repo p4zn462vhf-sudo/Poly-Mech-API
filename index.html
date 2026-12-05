@@ -7,9 +7,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
   <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
   <style>
+    :root {
+      --theme-color: #0ea5e9;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #1e293b;
+    }
+
+    /* 左侧边栏微调 */
+    .sidebar {
+      background-color: #ffffff;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    /* 右侧主区域与卡片化正文 */
+    .content {
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    .markdown-section {
+      max-width: 960px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 32px 40px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      border: 1px solid #eef2f6;
+    }
+
+    /* 代码块自动换行与样式 */
     pre, code {
       white-space: pre-wrap !important;
-      word-break: break-all !important;
+      word-break: break-word !important;
+      border-radius: 8px;
     }
   </style>
 </head>
@@ -19,9 +51,19 @@
     window.$docsify = {
       name: '多态机构接口文档',
       loadSidebar: true,
-      subMaxLevel: 2
+      subMaxLevel: 2,
+      auto2top: true,
+      search: {
+        maxAge: 86400000,
+        paths: 'auto',
+        placeholder: '搜索接口名称或关键字...',
+        noData: '没有找到相关接口',
+        depth: 3
+      }
     }
   </script>
   <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
 </body>
 </html>
